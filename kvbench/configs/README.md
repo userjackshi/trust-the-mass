@@ -1,1 +1,1 @@
-Method roster (`methods.json`), version and data pins, schemas, the cell generator (`generate.py`), budget bindings, registrations, examples, and one experiment file per paper cell under `ruler/`, `longbench/` and `needle/` (272, 1,088 and 846 files).
+Method roster (`methods.json`), version and data pins, schemas, the cell generator (`generate.py`), budget bindings, registrations, examples, and one experiment file per paper cell under `ruler/`, `longbench/` and `needle/`.

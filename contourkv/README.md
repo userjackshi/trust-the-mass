@@ -7,17 +7,17 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue.svg" alt="Apache-2.0 license" /></a>
 </p>
 
-ContourKV keeps a recency window in every (layer, KV-head) cell and spends the rest of the budget on the highest-ranked keys across all cells, under one importance score and one global threshold; `rectangle_cap=True` enforces the budget instead, so every head keeps exactly its share. It is the eviction rule evaluated in [Trust the Mass](https://arxiv.org/abs/2608.25230) (Shi and Gu, 2026).
+ContourKV keeps a recency window in every (layer, KV-head) cell and fills the rest of the budget with the highest-ranked keys across all cells. With `rectangle_cap=True`, every head keeps exactly its budget. It is the eviction rule evaluated in [Trust the Mass](https://arxiv.org/abs/2608.25230).
 
 ## Method
 
-Here $s$ is the per-head budget, `kept_tokens_per_kv_head` (the $k$ of the top-level README). Each cell keeps its last $w = \max(1, \min(32, \lfloor s/2 \rfloor))$ positions plus every other key whose score $r$ clears a threshold $\tau$, set so that the cache averages $s$ entries per cell. $r$ is KVzip's context-reconstruction score or SnapKV's observation-window score. With the reconstruction score, every cell also keeps KVzipPress's attention sinks (the first context positions, four at most, which KVzip scores 1.0) on top of its recency window. With `rectangle_cap=True`, every head keeps exactly $s$ entries in every layer, so realized bytes equal SnapKV's at the same budget.
+Let $s$ be the per-head budget (`kept_tokens_per_kv_head`). Each cell keeps its last $w = \max(1, \min(32, \lfloor s/2 \rfloor))$ positions plus every other key whose score $r$ clears a global threshold $\tau$, set so that the cache averages $s$ entries per cell. $r$ is KVzip's context-reconstruction score, which also keeps KVzip's attention sinks, or SnapKV's observation-window score. With `rectangle_cap=True`, every head keeps exactly $s$ entries in every layer.
 
 ## Installation
 
 ```bash
-pip install -e .            # allocator, engine rule, mask code: torch only
-pip install -e ".[press]"   # adds kvpress==0.5.4 and transformers==5.2.0 for the press
+pip install -e .            # allocator, engine rule and mask code (torch only)
+pip install -e ".[press]"   # adds kvpress and transformers for the press
 ```
 
 ## Usage
@@ -26,8 +26,7 @@ pip install -e ".[press]"   # adds kvpress==0.5.4 and transformers==5.2.0 for th
 from contourkv import ContourKVPress
 
 press = ContourKVPress(kept_tokens_per_kv_head=128, rectangle_cap=True)
-# kvpress decides whether a press runs from compression_ratio; the kept set comes from the budget.
-press.compression_ratio = 1.0 - (128 + 0.5) / prompt_tokens
+press.compression_ratio = 1.0 - (128 + 0.5) / prompt_tokens   # kvpress runs a press from its compression ratio
 answer = pipe(context, question=question, press=press)["answer"]   # kvpress "kv-press-text-generation" pipeline
 ```
 
@@ -35,20 +34,20 @@ answer = pipe(context, question=question, press=press)["answer"]   # kvpress "kv
 
 ## Forms
 
-| Paper row | Construction | Identifier | Score | Realized memory |
+| Paper row | Construction | Identifier | Score | Memory |
 |---|---|---|---|---|
-| budget enforced (benchmark setting) | `ContourKVPress(kept_tokens_per_kv_head=s, rectangle_cap=True)` | `contourkv-enforced-v1` | reconstruction | exactly $s$ per head, every layer |
-| budget not enforced | `ContourKVPress(kept_tokens_per_kv_head=s)` | `contourkv-v1` | reconstruction | one rectangle at the widest cell; $3.5$ to $84\%$ of dense |
-| budget enforced (retrieval setting) | `ContourKVEngineRule(kept_tokens=s)` in a host engine | `contourkv-engine-v1` | window | one rectangle per layer; $0.6\times$ to $1.5\times$ SnapKV |
-| equal-memory reallocation by the window score | `ContourKVPress(kept_tokens_per_kv_head=s, per_layer=True)` | `contourkv-perlayer-v1` | window | one rectangle per layer, summing to $s \times$ layers |
+| budget enforced | `ContourKVPress(kept_tokens_per_kv_head=s, rectangle_cap=True)` | `contourkv-enforced-v1` | reconstruction | exactly $s$ per head |
+| budget not enforced | `ContourKVPress(kept_tokens_per_kv_head=s)` | `contourkv-v1` | reconstruction | padded to the widest cell |
+| retrieval | `ContourKVEngineRule(kept_tokens=s)` in a host engine | `contourkv-engine-v1` | window | one width per layer |
+| per-layer reallocation | `ContourKVPress(kept_tokens_per_kv_head=s, per_layer=True)` | `contourkv-perlayer-v1` | window | one width per layer, same total |
 
-Start from the first row. The per-layer form needs `contourkv.perlayer_question_masks` for the question prefill, and the engine rule ships with its host interface (`EvictionContext`) but without the engine. Knobs: [docs/DESIGN.md](docs/DESIGN.md).
+Start from the first row. The per-layer form needs `contourkv.perlayer_question_masks` for the question prefill, and the engine rule ships with its host interface (`EvictionContext`) but not the engine. Knobs are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Results
 
-Win/tie/loss over paired conditions on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Qwen3-8B and Qwen3-14B, RULER and LongBench, 4,096 to 32,768 tokens (paper, Table 9).
+Wins, ties and losses against each baseline on RULER and LongBench (paper, Table 9):
 
-| Opponent | Holds | Not enforced | Enforced |
+| Baseline | Holds | Not enforced | Enforced |
 |---|---|---|---|
 | KVzip | full cache | 146/9/2 | 93/45/22 |
 | ExpectedAttention | full cache | 142/15/0 | 61/80/19 |
@@ -57,34 +56,28 @@ Win/tie/loss over paired conditions on Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruc
 | Compactor | budget | 136/20/1 | 24/96/40 |
 | KVzap | budget | 76/2/1 | 38/28/14 |
 
-Enforcing the budget on the same ranking costs $14.1$ (LongBench, $s=32$) to $62.2$ (RULER, $s=128$) points, and the reconstruction score costs $8.7$ to $13.6\times$ a dense prefill (Llama-3.1-8B and Qwen2.5-7B at 4,096 and 16,384 tokens). Retrieval results are in the paper, Appendix D.
-
 ## Tests
 
 ```bash
 pip install -e ".[test]"
-python -m pytest tests -q      # 77 CPU tests: 66 mask, 11 allocation; no GPU, no model
+python -m pytest tests -q
 ```
 
-To measure realized cache bytes on your own model, see [docs/VERIFICATION.md](docs/VERIFICATION.md).
-
-## Requirements
-
-Validated with `kvpress` 0.5.4, `transformers` 5.2.0, `torch` 2.11.0 (cu126), `accelerate` 1.14.0 and Python 3.12. The mask code depends on the causal-mask construction of `transformers` 5.2.0; re-run the mask tests before changing that pin. Without `kvpress`, `contourkv` still imports and `ContourKVPress` is `None`.
+The mask code is written against transformers 5.2.0; rerun the tests before changing that pin. [docs/VERIFICATION.md](docs/VERIFICATION.md) shows how to measure the cache memory on your own model.
 
 ## Provenance
 
-`contourkv/press.py` has the same code as `kvbench/presses/contourkv.py`, which ran every ContourKV row on RULER and LongBench (one import path differs). The retrieval rows ran `kvbench/presses/contourkv_engine.py`; `ContourKVEngineRule` in `contourkv/engine_rule.py` is the same rule without that file's two document-boundary controls, and selects the same keys.
+`contourkv/press.py` is the press that ran the paper's RULER and LongBench rows (`kvbench/presses/contourkv.py`), and `ContourKVEngineRule` selects the same keys as the retrieval runs.
 
 ## Repository layout
 
-- `contourkv/press.py`: `ContourKVPress`, the kvpress press (the three press forms above)
+- `contourkv/press.py`: `ContourKVPress`, the kvpress press
 - `contourkv/engine_rule.py`: `ContourKVEngineRule`, the generation-time rule, and its host interface `EvictionContext`
-- `contourkv/budget_shape.py`: turns a ragged per-cell budget into the uniform per-head count that physical eviction keeps
-- `contourkv/perlayer_masks.py`: question-prefill masks for caches that are ragged across layers
-- `examples/press_quickstart.py`: a complete script with a kvpress pipeline
-- `docs/`: `DESIGN.md` (knobs and the per-layer walk), `VERIFICATION.md` (measuring realized cache bytes)
-- `tests/`: the 77 CPU tests
+- `contourkv/budget_shape.py`: turns a ragged per-cell budget into the per-head count that eviction keeps
+- `contourkv/perlayer_masks.py`: question-prefill masks for caches that differ across layers
+- `examples/`: a complete script with a kvpress pipeline
+- `docs/`: design notes and memory measurement
+- `tests/`: CPU tests
 
 ## Citation
 
@@ -98,4 +91,4 @@ Validated with `kvpress` 0.5.4, `transformers` 5.2.0, `torch` 2.11.0 (cu126), `a
 }
 ```
 
-Released under the [Apache-2.0 license](LICENSE). The press subclasses `kvpress`'s `KVzipPress`; `kvpress` is a separate NVIDIA project under Apache-2.0 and is not vendored.
+Released under the [Apache-2.0 license](LICENSE). The press subclasses kvpress's `KVzipPress`; kvpress is not vendored.
