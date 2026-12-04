@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kvbench/run.schema.json",
+  "title": "kvbench resolved run configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment",
+    "experiment_source",
+    "dataset",
+    "versions",
+    "translated_budget",
+    "source",
+    "backend",
+    "results_store_uri",
+    "expected_artifacts"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "experiment": {"type": "object"},
+    "experiment_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/nonempty"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "dataset": {"type": "object", "minProperties": 3},
+    "versions": {"type": "object", "minProperties": 5},
+    "translated_budget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "adapter_id",
+            "kept_tokens_per_kv_head",
+            "parameters"
+          ],
+          "properties": {
+            "mode": {"const": "absolute"},
+            "adapter_id": {"$ref": "#/$defs/nonempty"},
+            "kept_tokens_per_kv_head": {"type": "integer", "minimum": 1},
+            "parameters": {"type": "object", "additionalProperties": false}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "adapter_id",
+            "per_layer_kept_tokens",
+            "parameters"
+          ],
+          "properties": {
+            "mode": {"const": "per_layer"},
+            "adapter_id": {"$ref": "#/$defs/nonempty"},
+            "per_layer_kept_tokens": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "integer", "minimum": 1}
+            },
+            "parameters": {"type": "object", "additionalProperties": false}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "parameters"],
+          "properties": {
+            "mode": {"const": "keep_all"},
+            "parameters": {"type": "object", "additionalProperties": false}
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "dirty", "content_sha256"],
+      "properties": {
+        "commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"},
+        "dirty": {"type": ["boolean", "null"]},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "backend": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifier", "parameters"],
+      "properties": {
+        "identifier": {"$ref": "#/$defs/nonempty"},
+        "parameters": {"type": "object", "additionalProperties": false}
+      }
+    },
+    "results_store_uri": {"$ref": "#/$defs/nonempty"},
+    "expected_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//).+"
+      }
+    }
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "^(?!\\s*$).+"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

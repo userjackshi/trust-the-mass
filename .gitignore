@@ -1,0 +1,30 @@
+# data, run outputs and analysis outputs (regenerated, never committed)
+/data/
+/runs/
+/run-configs/
+measurement/runs/
+measurement/out/
+kvbench/analysis/**/out/*
+!kvbench/analysis/**/out/README.md
+
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# SLURM scripts and the CompressKV download (never committed)
+*.sbatch
+CompressKV-*/
+
+# third-party source text rebuilt by measurement/code/build_diverse_corpus.py (mixed licenses)
+measurement/data/diverse/code.txt

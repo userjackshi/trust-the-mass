@@ -1,0 +1,72 @@
+{
+  "benchmark": {
+    "context_length_tokens": 8192,
+    "corpus_split": "train",
+    "dataset_manifest_key": "needle_corpus",
+    "depths": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75,
+      0.875,
+      1.0
+    ],
+    "name": "needle",
+    "samples_per_cell": 10
+  },
+  "budget": {
+    "kept_tokens_per_kv_head": 32,
+    "mode": "absolute",
+    "translation_rule_id": "perhead-exact-snapkv-window-v2",
+    "unit": "kept_tokens_per_kv_head"
+  },
+  "comparison": {
+    "answer_length_rule_id": "fixed_8",
+    "pass_fail_registration_id": "needle-v1",
+    "pass_fail_registration_sha256": "77e27cbeaa0cc2437692d0a1220d6ca9d40b6a1a48ac225b12812c43109579ce",
+    "prompt_rule_id": "needle_committed_v1",
+    "query_visibility": {
+      "question_visible_to_compressor": false,
+      "source": "official_native"
+    },
+    "scoring_rule_id": "em_substring"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 8,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "method": {
+    "attachment": "reading_time",
+    "parameter_schema_id": "registered-empty-v1",
+    "parameters": {},
+    "registry_id": "keydiff"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "repository_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_repository_id": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "trust_remote_code": false
+  },
+  "registrations": [
+    {
+      "id": "needle-v1",
+      "path": "kvbench/configs/registrations/needle-v1.json",
+      "sha256": "77e27cbeaa0cc2437692d0a1220d6ca9d40b6a1a48ac225b12812c43109579ce"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "dataset_sampling": 20260722,
+    "document_generation": 20260723,
+    "method": 20260725,
+    "model_generation": 20260724
+  }
+}

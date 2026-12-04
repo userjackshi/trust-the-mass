@@ -1,0 +1,115 @@
+Trust the Mass: Forced Weights in KV-Cache Eviction (code)
+Copyright 2026 Jack Shi and Jerry Gu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE), except where noted below.
+
+--------------------------------------------------------------------------------
+NVIDIA kvpress
+https://github.com/NVIDIA/kvpress
+Copyright (c) NVIDIA CORPORATION & AFFILIATES. Apache License, Version 2.0.
+
+kvbench installs kvpress 0.5.4 and imports its presses, pipeline, registry and
+evaluation scorers from a separate checkout at commit
+6d965557a5b9f0201a2301b23c454473dd681d0d. No kvpress file is included here.
+contourkv/contourkv/press.py subclasses kvpress's KVzipPress.
+
+Short passages adapted from kvpress are marked "Modified from NVIDIA kvpress" in the file
+that contains them:
+  kvbench/runner/factories.py             _prompt_token_count follows pipeline.py preprocess
+  kvbench/runner/harness_backend.py       HarnessRunBackend.run follows evaluation/evaluate.py
+  kvbench/runner/harness.py               official_press follows evaluate.py
+                                          EvaluationRunner._setup_press
+  kvbench/launchers/needle_rules_v1.py    _chat_scaffold follows pipeline.py preprocess
+  kvbench/analysis/kvlib.py               the RULER and LongBench score recomputations follow
+                                          evaluation/benchmarks/ruler/calculate_metrics.py and
+                                          evaluation/benchmarks/longbench/calculate_metrics.py
+  kvbench/analysis/kept_positions.py      rendered_context and the prefill replay follow
+                                          pipeline.py preprocess and _forward
+  kvbench/analysis/meter_cache_bytes.py   meter_context replays the context prefill of
+                                          pipeline.py _forward
+  kvbench/analysis/throughput/time_arms.py
+                                          timed_run follows pipeline.py _forward and
+                                          generate_answer
+  kvbench/presses/contourkv.py and contourkv/contourkv/press.py
+                                          the window-score attachment follows
+                                          presses/base_press.py, and _window_rank_by_cell
+                                          follows SnapKVPress.compute_window_attention
+  kvbench/presses/compresskv_port.py      _window_queries follows
+                                          SnapKVPress.compute_window_attention
+  kvbench/analysis/compresskv_eval/fidelity_gate.py
+                                          _rebuild_query follows the same function
+
+--------------------------------------------------------------------------------
+RULER
+https://github.com/NVIDIA/RULER
+Apache License, Version 2.0.
+
+The needle prompt strings in kvbench/launchers/needle_rules_v1.py are copied verbatim
+from RULER's niah_single_2 template, as distributed in the simonjegou/ruler dataset.
+
+--------------------------------------------------------------------------------
+CompressKV
+https://github.com/TUDa-HWAI/CompressKV, commit 4838455a7b0d32e130b96953a7487703d3af4ca4
+
+The upstream repository has no license, so none of its code or calibration files are
+included here. kvbench/presses/compresskv_port.py loads CompressKV's own selection code,
+budget allocator and calibration files at run time from a copy you download yourself
+(KVBENCH_COMPRESSKV_SRC), and checks every file it reads against its SHA-256 at that
+commit. Your use of that copy is subject to its authors' terms.
+
+--------------------------------------------------------------------------------
+Hugging Face transformers
+https://github.com/huggingface/transformers
+Apache License, Version 2.0.
+
+These attention forwards are adapted from transformers' eager_attention_forward and are
+marked in-file:
+  measurement/code/sparse_attn.py         sparse_eager_attention_forward
+  measurement/code/decode_eviction.py     decode_eager_attention_forward
+  measurement/code/loss_long_context.py   longctx_eager_attention_forward
+
+--------------------------------------------------------------------------------
+LongBench
+https://github.com/THUDM/LongBench
+
+The task prompt templates and answer lengths in measurement/code/task_data.py (_LB_PROMPT,
+_LB_MAXGEN) are copied from LongBench's config/dataset2prompt.json and
+config/dataset2maxlen.json under the MIT License:
+
+  Copyright (c) 2023 THU-KEG & Zhipu AI
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+--------------------------------------------------------------------------------
+Landmark Attention
+https://github.com/epfml/landmark-attention
+Apache License, Version 2.0.
+
+The passkey prompt strings in measurement/code/task_data.py (build_passkey) are copied from
+Landmark Attention's passkey retrieval task.
+
+--------------------------------------------------------------------------------
+Wikipedia text (CC BY-SA)
+
+measurement/data/diverse/prose.txt holds excerpts of WikiText-103 (Salesforce/wikitext,
+wikitext-103-raw-v1, test split), derived from English Wikipedia and licensed under
+CC BY-SA 3.0. measurement/data/diverse/multi.txt holds excerpts of French Wikipedia
+(wikimedia/wikipedia, 20231101.fr), licensed under CC BY-SA 4.0. The excerpts are joined
+without modification. These two files are not under Apache-2.0, and
+any redistribution of them must keep their license.

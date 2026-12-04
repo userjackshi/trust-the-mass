@@ -1,0 +1,78 @@
+{
+  "benchmark": {
+    "context_length_tokens": 16384,
+    "dataset_manifest_key": "ruler",
+    "name": "ruler",
+    "samples_per_task": {
+      "count": 100,
+      "mode": "count"
+    },
+    "task_sets": [
+      "niah_single_1",
+      "niah_single_2",
+      "niah_single_3",
+      "niah_multikey_1",
+      "niah_multikey_2",
+      "niah_multikey_3",
+      "niah_multivalue",
+      "niah_multiquery",
+      "vt",
+      "cwe",
+      "fwe",
+      "qa_1",
+      "qa_2"
+    ]
+  },
+  "budget": {
+    "kept_tokens_per_kv_head": 128,
+    "mode": "absolute",
+    "translation_rule_id": "perhead-exact-snapkv-window-v2",
+    "unit": "kept_tokens_per_kv_head"
+  },
+  "comparison": {
+    "answer_length_rule_id": "official-per-row-limits-v1",
+    "pass_fail_registration_id": "benchmarks-v1",
+    "pass_fail_registration_sha256": "cf7f9827bf3aaf678374a0f5a1a02a7b2a9d347ec4a78f74184bbfc1b46b602d",
+    "prompt_rule_id": "official-harness-prompt-v1",
+    "query_visibility": {
+      "question_visible_to_compressor": false,
+      "source": "official_native"
+    },
+    "scoring_rule_id": "official-harness-scorer-v1"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "method": {
+    "attachment": "reading_time",
+    "parameter_schema_id": "registered-empty-v1",
+    "parameters": {},
+    "registry_id": "contourkv"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "repository_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "tokenizer_repository_id": "meta-llama/Llama-3.1-8B-Instruct",
+    "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+    "trust_remote_code": false
+  },
+  "registrations": [
+    {
+      "id": "benchmarks-v1",
+      "path": "kvbench/configs/registrations/benchmarks-v1.json",
+      "sha256": "cf7f9827bf3aaf678374a0f5a1a02a7b2a9d347ec4a78f74184bbfc1b46b602d"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "dataset_sampling": 20260745,
+    "document_generation": 20260746,
+    "method": 20260748,
+    "model_generation": 20260747
+  }
+}

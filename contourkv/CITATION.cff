@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use ContourKV, please cite the paper below."
+title: "ContourKV"
+type: software
+version: 0.1.0
+license: Apache-2.0
+authors:
+  - family-names: Shi
+    given-names: Jack
+    affiliation: Stanford University
+  - family-names: Gu
+    given-names: Jerry
+    affiliation: Stanford University
+preferred-citation:
+  type: article
+  title: "Trust the Mass: Forced Weights in KV-Cache Eviction"
+  authors:
+    - family-names: Shi
+      given-names: Jack
+    - family-names: Gu
+      given-names: Jerry
+  year: 2026
+  month: 8
+  journal: "arXiv preprint arXiv:2608.25230"
+  url: "https://arxiv.org/abs/2608.25230"
+  doi: "10.48550/arXiv.2608.25230"

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "registration_id": "question-visibility-boundary-v1",
+  "status": "frozen",
+  "signatures": [
+    "<name> <email>",
+    "<name> <email>"
+  ],
+  "benchmarks": [
+    "needle"
+  ],
+  "models": [
+    "meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659"
+  ],
+  "budgets_kept_tokens_per_kv_head": [
+    64,
+    128
+  ],
+  "query_visibility_conditions": [
+    false
+  ],
+  "sampling_rule_id": "needle-sampling-v1",
+  "translation_rule_id": "perhead-exact-snapkv-window-v2",
+  "methods": [
+    "ContourKVEngineDocBoundary",
+    "KVzip"
+  ],
+  "kvzip_class_arm": "KVzip",
+  "addendum": {
+    "parent_registration_id": "needle-extended-v1",
+    "context_lengths_tokens": [
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "method_applicability": [
+      {
+        "method": "ContourKVEngineDocBoundary",
+        "models": [
+          "meta-llama/Llama-3.1-8B-Instruct"
+        ]
+      },
+      {
+        "method": "KVzip",
+        "models": [
+          "meta-llama/Llama-3.1-8B-Instruct"
+        ]
+      }
+    ],
+    "needle_workload_registration_id": "needle-rules-v1"
+  }
+}

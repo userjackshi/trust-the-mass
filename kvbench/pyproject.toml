@@ -1,0 +1,31 @@
+[project]
+name = "kvbench"
+version = "0.1.0"
+description = "Reproducible key-value cache evaluation bench"
+requires-python = "==3.12.6"
+dependencies = [
+  "accelerate==1.14.0",
+  "bert-score==0.3.13",
+  "cachetools==5.5.2",
+  "datasets==5.0.0",
+  "fire==0.6.0",
+  "fuzzywuzzy==0.18.0",
+  "jieba==0.42.1",
+  "jsonschema==4.25.1",
+  "kvpress[eval]==0.5.4",
+  "nltk==3.9.4",
+  "numpy==2.5.0",
+  "pandas==2.3.3",
+  "pytest==7.4.4",
+  "requests==2.34.2",
+  "rouge==1.0.1",
+  "scipy==1.18.0",
+  "torch==2.11.0",
+  "tqdm==4.68.3",
+  "transformers==5.2.0",
+  "protobuf==7.35.1",
+]
+
+[tool.uv]
+package = false
+

@@ -1,0 +1,252 @@
+{
+  "schema_version": 3,
+  "methods": {
+    "SnapKV": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "snapkv",
+      "mapping_status": "direct_registry_presence"
+    },
+    "Ada-KV": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "adakv_snapkv",
+      "mapping_status": "kvpress_registry_composition",
+      "note": "kvpress AdaKVPress over SnapKV scores: per-head budgets that vary across heads. It masks evicted entries rather than deleting them, so it frees no cache memory."
+    },
+    "PyramidKV": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "pyramidkv",
+      "mapping_status": "direct_registry_presence"
+    },
+    "TOVA": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "tova",
+      "mapping_status": "direct_registry_presence"
+    },
+    "StreamingLLM": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "streaming_llm",
+      "mapping_status": "direct_registry_presence"
+    },
+    "CriticalKV": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "critical_snapkv",
+      "mapping_status": "kvpress_registry_composition",
+      "note": "kvpress CriticalKVPress over SnapKV scores."
+    },
+    "KeyDiff": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "keydiff",
+      "mapping_status": "direct_registry_presence"
+    },
+    "KNorm": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "knorm",
+      "mapping_status": "direct_registry_presence"
+    },
+    "DuoAttention": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "duo_attention",
+      "mapping_status": "direct_registry_presence",
+      "press_checkpoint_alias": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "models": [
+        "meta-llama/Meta-Llama-3.1-8B-Instruct"
+      ],
+      "known_unsupported": [
+        {
+          "model_repository_id": "Qwen/Qwen2.5-7B-Instruct",
+          "reason": "kvpress ships DuoAttention attention patterns only for Llama-3.1-8B-Instruct.",
+          "evidence": "kvpress duo_attention_press.py load_attention_pattern requires the checkpoint id to be a key of PATTERNS_DICT, which has no Qwen entry."
+        },
+        {
+          "model_repository_id": "Qwen/Qwen3-8B",
+          "reason": "kvpress ships DuoAttention attention patterns only for Llama-3.1-8B-Instruct.",
+          "evidence": "kvpress duo_attention_press.py load_attention_pattern requires the checkpoint id to be a key of PATTERNS_DICT, which has no Qwen entry."
+        }
+      ],
+      "note": "Runs on Llama-3.1-8B-Instruct only: kvpress keys its attention patterns on the checkpoint id meta-llama/Meta-Llama-3.1-8B-Instruct, which press_checkpoint_alias supplies; its budget is the share of streaming heads."
+    },
+    "KVzip": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "kvzip",
+      "method_class": "query_agnostic_sota",
+      "mapping_status": "direct_registry_presence",
+      "note": "Scores keys by how well the model reconstructs the context from them, with a second forward pass; query-agnostic."
+    },
+    "FastKVzip": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "fastkvzip",
+      "method_class": "query_agnostic_sota",
+      "mapping_status": "direct_registry_presence",
+      "known_unsupported": [
+        {
+          "model_repository_id": "meta-llama/Llama-3.1-8B-Instruct",
+          "reason": "Upstream has released no Fast-KVzip gates for this checkpoint.",
+          "evidence": "kvpress fastkvzip_press.py post_init_from_model raises RuntimeError: The gates for the given model are not released! Released models: https://huggingface.co/Jang-Hyun/Fast-KVzip/tree/main."
+        },
+        {
+          "model_repository_id": "Qwen/Qwen2.5-7B-Instruct",
+          "reason": "Upstream has released no Fast-KVzip gates for this checkpoint.",
+          "evidence": "kvpress fastkvzip_press.py post_init_from_model raises RuntimeError: The gates for the given model are not released! Released models: https://huggingface.co/Jang-Hyun/Fast-KVzip/tree/main."
+        }
+      ],
+      "note": "Needs per-model gates from upstream. kvpress raises 'The gates for the given model are not released!' for meta-llama/Llama-3.1-8B-Instruct and Qwen/Qwen2.5-7B-Instruct; released models are listed at https://huggingface.co/Jang-Hyun/Fast-KVzip/tree/main."
+    },
+    "ExpectedAttention": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "expected_attention",
+      "method_class": "query_agnostic_sota",
+      "mapping_status": "direct_registry_presence",
+      "note": "kvpress ExpectedAttentionPress; query-agnostic."
+    },
+    "Compactor": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "compactor",
+      "method_class": "query_agnostic_sota",
+      "mapping_status": "direct_registry_presence",
+      "note": "kvpress CompactorPress; query-agnostic. runner/compat.py adds a float64 fallback when the pinned Cholesky factorization fails on degenerate keys."
+    },
+    "KVzap": {
+      "attachment": "reading_time",
+      "implementation": "kvpress",
+      "implementation_version": "0.5.4",
+      "registry_id": "kvzap_mlp_head",
+      "method_class": "query_agnostic_sota",
+      "mapping_status": "kvpress_registry_composition",
+      "known_unsupported": [
+        {
+          "model_repository_id": "Qwen/Qwen2.5-7B-Instruct",
+          "reason": "Upstream has no KVzap scorer for this checkpoint.",
+          "evidence": "nvidia/KVzap-mlp-Qwen2.5-7B-Instruct does not exist on the Hugging Face Hub."
+        }
+      ],
+      "note": "Needs a per-model scorer, nvidia/KVzap-mlp-<model>; none exists for Qwen2.5-7B-Instruct or Qwen3-14B."
+    },
+    "H2O": {
+      "attachment": "generation_time",
+      "implementation": "kvbench_engine",
+      "implementation_version": "h2o-engine-v2",
+      "registry_id": "h2o_engine",
+      "mapping_status": "implemented_in_engine",
+      "note": "Accumulated-attention eviction during generation (presses/h2o.py); kvpress has no generation-time H2O."
+    },
+    "ContourKV": {
+      "attachment": "reading_time",
+      "implementation": "kvbench_press",
+      "implementation_version": "contourkv-v1",
+      "registry_id": "contourkv",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_bench",
+      "note": "ContourKV as a kvpress press (presses/contourkv.py): KVzip's reconstruction score, a recency floor in every (layer, KV head) cell and the rest of the budget by one global rank threshold. The cache is one rectangle at the widest cell, so the budget is not enforced."
+    },
+    "ContourKVEnforced": {
+      "attachment": "reading_time",
+      "implementation": "kvbench_press",
+      "implementation_version": "contourkv-enforced-v1",
+      "registry_id": "contourkv_enforced",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_bench",
+      "press_config": {
+        "rectangle_cap": true
+      },
+      "note": "ContourKV with the budget enforced: every KV head keeps exactly k entries in every layer."
+    },
+    "ContourKVPerLayer": {
+      "attachment": "reading_time",
+      "implementation": "kvbench_press",
+      "implementation_version": "contourkv-perlayer-v1",
+      "registry_id": "contourkv_perlayer",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_bench",
+      "press_config": {
+        "per_layer": true,
+        "score_source": "window"
+      },
+      "note": "ContourKV ranked by SnapKV window attention, realized as one rectangle per layer with the rectangles summing to k times the number of layers; needs per-layer question masks."
+    },
+    "CompressKV": {
+      "attachment": "reading_time",
+      "implementation": "kvbench_press",
+      "implementation_version": "compresskv-port-v1",
+      "registry_id": "compresskv_port",
+      "method_class": "competitor_port",
+      "mapping_status": "runs_upstream_code",
+      "models": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "Qwen/Qwen2.5-7B-Instruct"
+      ],
+      "known_unsupported": [
+        {
+          "model_repository_id": "Qwen/Qwen3-8B",
+          "reason": "Upstream ships CompressKV calibration only for Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3.",
+          "evidence": "kvbench/presses/compresskv_port.py artifact_stem_for raises CompressKVPortError for any other checkpoint."
+        },
+        {
+          "model_repository_id": "Qwen/Qwen3-14B",
+          "reason": "Upstream ships CompressKV calibration only for Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and Mistral-7B-Instruct-v0.3.",
+          "evidence": "kvbench/presses/compresskv_port.py artifact_stem_for raises CompressKVPortError for any other checkpoint."
+        }
+      ],
+      "note": "Runs upstream CompressKV's own selection and budget allocator from your copy (KVBENCH_COMPRESSKV_SRC; presses/compresskv_port.py), on the two models of the paper that upstream calibrated, Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct."
+    },
+    "ContourKVEngine": {
+      "attachment": "generation_time",
+      "implementation": "kvbench_engine",
+      "implementation_version": "contourkv-engine-v1",
+      "registry_id": "contourkv_engine",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_engine",
+      "note": "ContourKV as a generation-time rule on the needle engine (presses/contourkv_engine.py), ranked by SnapKV window attention because a rule running during generation cannot run KVzip's second pass."
+    },
+    "ContourKVEngineDocBoundary": {
+      "attachment": "generation_time",
+      "implementation": "kvbench_engine",
+      "implementation_version": "contourkv-engine-doc-boundary-v1",
+      "registry_id": "contourkv_engine_doc_boundary",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_engine",
+      "engine_rule_config": {
+        "evict_at_document_boundary": true
+      },
+      "note": "ContourKVEngine evicting at the end of the document, before the question is prefilled."
+    },
+    "ContourKVEngineDocWindow": {
+      "attachment": "generation_time",
+      "implementation": "kvbench_engine",
+      "implementation_version": "contourkv-engine-doc-window-v1",
+      "registry_id": "contourkv_engine_doc_window",
+      "method_class": "contourkv",
+      "mapping_status": "implemented_in_engine",
+      "engine_rule_config": {
+        "window_document_rows_only": true
+      },
+      "engine_rule_document_length_key": "window_document_length",
+      "note": "ContourKVEngine with its scoring window taken from the last rows of the document instead of the prompt."
+    }
+  }
+}

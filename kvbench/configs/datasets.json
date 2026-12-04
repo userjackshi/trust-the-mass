@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "datasets": {
+    "longbench_v1": {
+      "repository_id": "Xnhyacinth/LongBench",
+      "revision": "2e9ade51ebf45d98942056c0716234f9d5d257d5",
+      "runtime_role": "processed_harness_dataset",
+      "configurations": [
+        "narrativeqa",
+        "qasper",
+        "multifieldqa_en",
+        "hotpotqa",
+        "2wikimqa",
+        "musique",
+        "gov_report",
+        "qmsum",
+        "multi_news",
+        "trec",
+        "triviaqa",
+        "samsum",
+        "passage_count",
+        "passage_retrieval_en",
+        "lcc",
+        "repobench-p"
+      ],
+      "split": "test",
+      "artifacts": [
+        {"path": "narrativeqa/test-00000-of-00001.parquet", "sha256": "00d2faae1be9ecbdc98f51c824fcac53d4996668c23808c093eb675bb99ac711", "size_bytes": 1309789},
+        {"path": "qasper/test-00000-of-00001.parquet", "sha256": "1586e8c1f741e6dbda26acc8eefd5bc63d0c4f90e6fda6a4d57883babfe91564", "size_bytes": 1882860},
+        {"path": "multifieldqa_en/test-00000-of-00001.parquet", "sha256": "77d19d2a0135065341e02167624598a06649793df43aa0ce668fe7b5aa10378e", "size_bytes": 1852239},
+        {"path": "hotpotqa/test-00000-of-00001.parquet", "sha256": "45ca5bef8183bb31dbd0b7e5320e868a4b3f27ef85c6e5b8532ad57a5775ca2e", "size_bytes": 6627964},
+        {"path": "2wikimqa/test-00000-of-00001.parquet", "sha256": "3991da3c5941a57581ea3898fc58c3db8d5ba122f83fd7fb6dac832e7a6e47a5", "size_bytes": 3611018},
+        {"path": "musique/test-00000-of-00001.parquet", "sha256": "bfa56a6396733c0209bb613e3d83ac72238828eedd0ded82f8214e9ebf1c878f", "size_bytes": 8121420},
+        {"path": "gov_report/test-00000-of-00001.parquet", "sha256": "1018dacb824e78790115c3aa237ff01f368953a0fd8adc2f00225d46b2512de6", "size_bytes": 5496673},
+        {"path": "qmsum/test-00000-of-00001.parquet", "sha256": "11e7021d0fe14541c3e246d4f4d5946e26b16838815b81f5fb574b9aa539916d", "size_bytes": 972703},
+        {"path": "multi_news/test-00000-of-00001.parquet", "sha256": "806111d612b116197af3c02e01bc4d254ff3b0ece5b2a20127b8cb1d66369e00", "size_bytes": 1497033},
+        {"path": "trec/test-00000-of-00001.parquet", "sha256": "25aea4f65a8bb77678dced8f4c12227d9741b18498d2b673b5ae1b67f687c91a", "size_bytes": 2671201},
+        {"path": "triviaqa/test-00000-of-00001.parquet", "sha256": "dc73ebe6f93b94acdaeebbb981533643c8ac7cdd14734a7bae3a098cae63b067", "size_bytes": 6304565},
+        {"path": "samsum/test-00000-of-00001.parquet", "sha256": "bc7ba26d4ee2fffcc07801a53317f7ea7bbc951333a4f493edee5068e2ccfc98", "size_bytes": 4118162},
+        {"path": "passage_count/test-00000-of-00001.parquet", "sha256": "18e2e4005339a0be4df3fe87de8ba7c0e27b600cdc98b13aa9eb1db13b0ba1e5", "size_bytes": 5026237},
+        {"path": "passage_retrieval_en/test-00000-of-00001.parquet", "sha256": "ad747553d8c8f577db306fcfada8917b8442f0143faf4061d2b4eba5442a5a2d", "size_bytes": 7053441},
+        {"path": "lcc/test-00000-of-00001.parquet", "sha256": "7668244d638b583c72650abe206e5d23ffefb94eba03158c6f9bc2bfc88d60a9", "size_bytes": 2352136},
+        {"path": "repobench-p/test-00000-of-00001.parquet", "sha256": "fedace768eddd218d8cd0e5e90c50c4cb2bbf128b95d4243085654f080bcae72", "size_bytes": 7768093}
+      ]
+    },
+    "ruler": {
+      "repository_id": "simonjegou/ruler",
+      "revision": "24adceac8a0e6532936e8d721cd9e9084d2e4686",
+      "runtime_role": "processed_harness_dataset",
+      "configurations": ["4096", "8192", "16384", "32768"],
+      "task_sets": [
+        "niah_single_1",
+        "niah_single_2",
+        "niah_single_3",
+        "niah_multikey_1",
+        "niah_multikey_2",
+        "niah_multikey_3",
+        "niah_multivalue",
+        "niah_multiquery",
+        "vt",
+        "cwe",
+        "fwe",
+        "qa_1",
+        "qa_2"
+      ],
+      "split": "test",
+      "artifacts": [
+        {"path": "4096/test-00000-of-00001.parquet", "sha256": "47951890333763a6eede43bc5dbdc9f4f028f312a312f7299db05f7485ad1444", "size_bytes": 24427400},
+        {"path": "8192/test-00000-of-00001.parquet", "sha256": "bc1a86a21e7e91aea9c0615bd2a9704661d77147efab14faf39945cb758d04fc", "size_bytes": 67804459},
+        {"path": "16384/test-00000-of-00001.parquet", "sha256": "061d1090d4fde891fa8c1fb66253c33ae50f8e68fe473a70bd162e463c240000", "size_bytes": 189191762},
+        {"path": "32768/test-00000-of-00001.parquet", "sha256": "0802c68b1405ce0e0917222e421cc5b239bb8ebc1cc0df8a35e7544e1f1d5f4f", "size_bytes": 390123600}
+      ]
+    },
+    "needle_corpus": {
+      "repository_id": "alessiodevoto/paul_graham_essays",
+      "revision": "43e65341c5f16ed179e3bc14f91c9104b5c98399",
+      "runtime_role": "public_essay_corpus",
+      "configuration": "data",
+      "available_splits": ["train", "test"],
+      "artifacts": [
+        {"path": "data/train-00000-of-00001.parquet", "sha256": "9052d6d11faf3b615ce1504a2a4d723efe6b7d734a0ffea5229332dfcc2dc80a", "size_bytes": 1820232},
+        {"path": "data/test-00000-of-00001.parquet", "sha256": "b58e35543558a7ad50f182c8f1343e2f67c097ec529796778cb80cb0011c0cc3", "size_bytes": 1823001}
+      ]
+    }
+  },
+  "provenance": {
+    "runtime_boundary": "processed repository commit plus artifact SHA-256",
+    "kvpress_release": "v0.5.4",
+    "kvpress_commit": "6d965557a5b9f0201a2301b23c454473dd681d0d",
+    "conversion_history": "Upstream processed repositories do not record every source revision. No missing conversion revision is inferred here."
+  }
+}
+

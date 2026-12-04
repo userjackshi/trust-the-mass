@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Trust the Mass: Forced Weights in KV-Cache Eviction (code)"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/userjackshi/trust-the-mass"
+authors:
+  - family-names: Shi
+    given-names: Jack
+    affiliation: Stanford University
+  - family-names: Gu
+    given-names: Jerry
+    affiliation: Stanford University
+preferred-citation:
+  type: article
+  title: "Trust the Mass: Forced Weights in KV-Cache Eviction"
+  authors:
+    - family-names: Shi
+      given-names: Jack
+    - family-names: Gu
+      given-names: Jerry
+  year: 2026
+  journal: "arXiv preprint arXiv:2608.25230"
+  url: "https://arxiv.org/abs/2608.25230"
+  doi: "10.48550/arXiv.2608.25230"

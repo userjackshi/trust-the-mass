@@ -1,0 +1,63 @@
+{
+  "benchmark": {
+    "dataset_manifest_key": "longbench_v1",
+    "name": "longbench",
+    "sampling": {
+      "count": 100,
+      "mode": "count"
+    },
+    "task_set": "trec"
+  },
+  "budget": {
+    "kept_tokens_per_kv_head": 32,
+    "mode": "absolute",
+    "translation_rule_id": "perhead-exact-snapkv-window-v2",
+    "unit": "kept_tokens_per_kv_head"
+  },
+  "comparison": {
+    "answer_length_rule_id": "official-per-row-limits-v1",
+    "pass_fail_registration_id": "benchmarks-v1",
+    "pass_fail_registration_sha256": "cf7f9827bf3aaf678374a0f5a1a02a7b2a9d347ec4a78f74184bbfc1b46b602d",
+    "prompt_rule_id": "official-harness-prompt-v1",
+    "query_visibility": {
+      "question_visible_to_compressor": false,
+      "source": "official_native"
+    },
+    "scoring_rule_id": "official-harness-scorer-v1"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "num_beams": 1,
+    "temperature": 1.0,
+    "top_p": 1.0
+  },
+  "method": {
+    "attachment": "reading_time",
+    "parameter_schema_id": "registered-empty-v1",
+    "parameters": {},
+    "registry_id": "expected_attention"
+  },
+  "model": {
+    "dtype": "bfloat16",
+    "repository_id": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "tokenizer_repository_id": "Qwen/Qwen2.5-7B-Instruct",
+    "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "trust_remote_code": false
+  },
+  "registrations": [
+    {
+      "id": "benchmarks-v1",
+      "path": "kvbench/configs/registrations/benchmarks-v1.json",
+      "sha256": "cf7f9827bf3aaf678374a0f5a1a02a7b2a9d347ec4a78f74184bbfc1b46b602d"
+    }
+  ],
+  "schema_version": 1,
+  "seeds": {
+    "dataset_sampling": 20260745,
+    "document_generation": 20260746,
+    "method": 20260748,
+    "model_generation": 20260747
+  }
+}

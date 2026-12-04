@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contourkv"
+version = "0.1.0"
+description = "ContourKV: training-free KV-cache eviction from a recency floor and one global rank threshold, with an option to enforce the budget physically."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  { name = "Jack Shi" },
+  { name = "Jerry Gu" },
+]
+keywords = ["kv-cache", "eviction", "compression", "long-context", "llm", "kvpress"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# The allocator, the generation-time rule, the per-layer mask facility and the rectangle
+# accounting import torch alone. The reading-time press additionally needs kvpress and
+# transformers, and those two are pinned to the versions the paper's runs validated
+# (see README.md, "Requirements"): the press subclasses kvpress's KVzipPress, and the mask
+# facility is written against the causal-mask construction of transformers 5.2.0.
+dependencies = [
+  "torch>=2.4",
+]
+
+[project.optional-dependencies]
+press = [
+  "kvpress==0.5.4",
+  "transformers==5.2.0",
+  "accelerate==1.14.0",
+]
+test = [
+  "pytest>=8",
+  "transformers==5.2.0",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2608.25230"
+Code = "https://github.com/userjackshi/trust-the-mass"
+
+[tool.setuptools.packages.find]
+include = ["contourkv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kvbench/experiment.schema.json",
+  "title": "kvbench committed experiment specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark",
+    "model",
+    "method",
+    "budget",
+    "comparison",
+    "generation",
+    "seeds",
+    "registrations"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "benchmark": {
+      "oneOf": [
+        {"$ref": "#/$defs/longbench"},
+        {"$ref": "#/$defs/ruler"},
+        {"$ref": "#/$defs/needle"}
+      ]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository_id",
+        "revision",
+        "tokenizer_repository_id",
+        "tokenizer_revision",
+        "dtype",
+        "trust_remote_code"
+      ],
+      "properties": {
+        "repository_id": {"$ref": "#/$defs/nonplaceholder"},
+        "revision": {"$ref": "#/$defs/revision"},
+        "tokenizer_repository_id": {"$ref": "#/$defs/nonplaceholder"},
+        "tokenizer_revision": {"$ref": "#/$defs/revision"},
+        "dtype": {"enum": ["float16", "bfloat16", "float32"]},
+        "trust_remote_code": {"type": "boolean"}
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry_id", "attachment", "parameter_schema_id", "parameters"],
+      "properties": {
+        "registry_id": {"$ref": "#/$defs/nonplaceholder"},
+        "attachment": {"enum": ["reading_time", "generation_time", "none"]},
+        "parameter_schema_id": {"$ref": "#/$defs/nonplaceholder"},
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      }
+    },
+    "budget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "unit",
+            "kept_tokens_per_kv_head",
+            "translation_rule_id"
+          ],
+          "properties": {
+            "mode": {"const": "absolute"},
+            "unit": {"const": "kept_tokens_per_kv_head"},
+            "kept_tokens_per_kv_head": {"type": "integer", "minimum": 1},
+            "translation_rule_id": {"$ref": "#/$defs/nonplaceholder"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": {"const": "keep_all"}
+          }
+        }
+      ]
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query_visibility",
+        "scoring_rule_id",
+        "prompt_rule_id",
+        "answer_length_rule_id",
+        "pass_fail_registration_id",
+        "pass_fail_registration_sha256"
+      ],
+      "properties": {
+        "query_visibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "question_visible_to_compressor"],
+          "properties": {
+            "source": {"const": "official_native"},
+            "question_visible_to_compressor": {"type": "boolean"}
+          }
+        },
+        "scoring_rule_id": {"$ref": "#/$defs/nonplaceholder"},
+        "prompt_rule_id": {"$ref": "#/$defs/nonplaceholder"},
+        "answer_length_rule_id": {"$ref": "#/$defs/nonplaceholder"},
+        "pass_fail_registration_id": {"$ref": "#/$defs/nonplaceholder"},
+        "pass_fail_registration_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["do_sample", "max_new_tokens", "temperature", "top_p", "num_beams"],
+      "properties": {
+        "do_sample": {"type": "boolean"},
+        "max_new_tokens": {"type": "integer", "minimum": 1},
+        "temperature": {"type": "number", "exclusiveMinimum": 0},
+        "top_p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "num_beams": {"type": "integer", "minimum": 1}
+      }
+    },
+    "seeds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dataset_sampling", "document_generation", "model_generation", "method"],
+      "properties": {
+        "dataset_sampling": {"type": "integer", "minimum": 0},
+        "document_generation": {"type": "integer", "minimum": 0},
+        "model_generation": {"type": "integer", "minimum": 0},
+        "method": {"type": "integer", "minimum": 0}
+      }
+    },
+    "registrations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "sha256"],
+        "properties": {
+          "id": {"$ref": "#/$defs/nonplaceholder"},
+          "path": {"$ref": "#/$defs/nonplaceholder"},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "nonplaceholder": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\s*$)(?!TBD$)(?!TODO$)(?!UNSET$).+"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sampling": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": {"const": "full"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "count"],
+          "properties": {
+            "mode": {"const": "count"},
+            "count": {"type": "integer", "minimum": 1}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "fraction"],
+          "properties": {
+            "mode": {"const": "fraction"},
+            "fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+          }
+        }
+      ]
+    },
+    "longbench": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "dataset_manifest_key", "task_set", "sampling"],
+      "properties": {
+        "name": {"const": "longbench"},
+        "dataset_manifest_key": {"const": "longbench_v1"},
+        "task_set": {"$ref": "#/$defs/nonplaceholder"},
+        "sampling": {"$ref": "#/$defs/sampling"}
+      }
+    },
+    "ruler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "dataset_manifest_key",
+        "context_length_tokens",
+        "task_sets",
+        "samples_per_task"
+      ],
+      "properties": {
+        "name": {"const": "ruler"},
+        "dataset_manifest_key": {"const": "ruler"},
+        "context_length_tokens": {"type": "integer", "minimum": 1},
+        "task_sets": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/nonplaceholder"}
+        },
+        "samples_per_task": {"$ref": "#/$defs/sampling"}
+      }
+    },
+    "needle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "dataset_manifest_key",
+        "context_length_tokens",
+        "depths",
+        "samples_per_cell",
+        "corpus_split"
+      ],
+      "properties": {
+        "name": {"const": "needle"},
+        "dataset_manifest_key": {"const": "needle_corpus"},
+        "context_length_tokens": {"type": "integer", "minimum": 1},
+        "depths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "number", "minimum": 0, "maximum": 1}
+        },
+        "samples_per_cell": {"type": "integer", "minimum": 1},
+        "corpus_split": {"enum": ["train", "test"]}
+      }
+    }
+  }
+}

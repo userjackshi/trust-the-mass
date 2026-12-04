@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "registration_id": "my-experiment-v1",
+  "status": "draft",
+  "signatures": [],
+  "benchmarks": ["ruler"],
+  "models": ["Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28"],
+  "budgets_kept_tokens_per_kv_head": [128],
+  "query_visibility_conditions": [false],
+  "sampling_rule_id": "first-n-rows-per-task-v1",
+  "translation_rule_id": "perhead-exact-snapkv-window-v2",
+  "methods": ["SnapKV", "ContourKVEnforced"]
+}

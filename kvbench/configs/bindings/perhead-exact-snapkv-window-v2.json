@@ -1,0 +1,26 @@
+{
+  "rule_id": "perhead-exact-snapkv-window-v2",
+  "status": "approved",
+  "ratio_form": "exact_kept_plus_half_over_prompt",
+  "press_parameters": {
+    "snapkv": {
+      "window_size": {
+        "form": "snapkv_window_of_budget",
+        "cap": 32
+      }
+    },
+    "pyramidkv": {
+      "window_size": {
+        "form": "snapkv_window_of_budget",
+        "cap": 32
+      }
+    },
+    "critical_snapkv": {
+      "window_size": {
+        "form": "snapkv_window_of_budget",
+        "cap": 32
+      }
+    }
+  },
+  "provenance": "Fixed before the paper's runs. The observation window follows the SnapKV window rule w(s) = max(1, min(32, s // 2)), so the window fits inside the budget."
+}

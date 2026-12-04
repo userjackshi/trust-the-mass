@@ -1,0 +1,20 @@
+# bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# packaging
+*.egg-info/
+build/
+dist/
+
+# environments
+.venv/
+venv/
+
+# editors and OS
+.DS_Store
+.idea/
+.vscode/

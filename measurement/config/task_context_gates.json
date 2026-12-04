@@ -1,0 +1,38 @@
+{
+  "registered": "2026-07-17",
+  "study": "task-structured contexts",
+  "gates": {
+    "retrieval_closable_share": {
+      "stat": "pooled median closable share per budget, retrieval contexts",
+      "threshold": 0.09,
+      "direction": "<=",
+      "note": "2x the pooled maximum 0.045 of the 3-document runs, pinned literal"
+    },
+    "retrieval_vs_background": {
+      "stat_a": "q90 closable share on retrieval rows / q90 on background rows",
+      "threshold_a": 2.0,
+      "direction_a": "<=",
+      "stat_b": "fraction of retrieval rows at s=8 with needle_in_mass==0 AND needle_in_aes>=1",
+      "threshold_b": 0.05,
+      "direction_b": "<=",
+      "note": "per-cell n reported with every verdict"
+    },
+    "family_auc": {
+      "stat": "per-family AUC(dropped_mass -> win, where a subset other than top-mass wins), task-context records, win label recomputed as in absolute_bounds",
+      "threshold": 0.70,
+      "direction": ">=",
+      "note": "floor set below the ten-model minimum AUC 0.76 (Table 1) so a workload shift is not miscalled as failure"
+    }
+  },
+  "protocol": {
+    "families": ["Qwen/Qwen2.5-1.5B", "meta-llama/Llama-3.2-1B", "Qwen/Qwen3-1.7B", "allenai/OLMo-2-0425-1B", "google/gemma-3-1b-pt"],
+    "docs_per_class": 2,
+    "classes": ["needle", "multihop", "natqa"],
+    "rows": "6 background (query_rows) + 2 designated retrieval",
+    "pool_extra": 48,
+    "exact_cap": 200000,
+    "seq_len": 4096,
+    "dtype": "bf16",
+    "seed_base": "(20260710<<16)^crc32(task_contexts.SEED_NAMESPACE + '|<model>|<cls>|<doc>')"
+  }
+}

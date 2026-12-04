@@ -1,0 +1,1 @@
+Setup checks, all run inside the test suite: `environment` (repository layout, manifests and the installed runtime), `needle_engine` (the needle engine end to end on a tiny CPU model), `ruler_longbench` (RULER and LongBench through kvpress's pipeline and official scorers on a tiny CPU model) and `smoke` (every method on every benchmark on a tiny CPU model).

@@ -1,0 +1,20 @@
+ContourKV
+Copyright 2026 Jack Shi and Jerry Gu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+--------------------------------------------------------------------------------
+NVIDIA kvpress
+https://github.com/NVIDIA/kvpress
+Copyright (c) NVIDIA CORPORATION & AFFILIATES. Apache License, Version 2.0.
+
+The reading-time press needs kvpress 0.5.4, installed separately (the "press" extra);
+no kvpress file is included here. contourkv/press.py subclasses kvpress's KVzipPress,
+and the passages it adapts from kvpress are marked "Modified from NVIDIA kvpress" at
+the top of the file:
+  contourkv/press.py    the window-score attachment (_window_rank_attachment and
+                        _window_rank_hook) follows BasePress.__call__ and
+                        BasePress.forward_hook (kvpress/presses/base_press.py), and
+                        _window_rank_by_cell recomputes the window queries as
+                        SnapKVPress.compute_window_attention does
+                        (kvpress/presses/snapkv_press.py)

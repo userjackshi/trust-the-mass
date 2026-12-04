@@ -1,0 +1,8 @@
+# outputs written by the analysis scripts
+out/*
+!out/README.md
+cache_bytes/*.jsonl
+kept_positions/*.jsonl
+throughput/results__*.json
+throughput/throughput_table.md
+compresskv_eval/results/

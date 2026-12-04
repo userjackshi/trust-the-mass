@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "registration_id": "needle-v1",
+  "status": "frozen",
+  "signatures": [
+    "<name> <email>",
+    "<name> <email>"
+  ],
+  "benchmarks": [
+    "needle",
+    "ruler",
+    "longbench"
+  ],
+  "models": [
+    "meta-llama/Llama-3.1-8B-Instruct@0e9e39f249a16976918f6564b8830bc894c89659",
+    "Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28",
+    "Qwen/Qwen3-8B@b968826d9c46dd6066d109eabc6255188de91218"
+  ],
+  "budgets_kept_tokens_per_kv_head": [
+    32,
+    64,
+    128
+  ],
+  "query_visibility_conditions": [
+    false
+  ],
+  "sampling_rule_id": "needle-sampling-v1",
+  "translation_rule_id": "perhead-exact-snapkv-window-v2",
+  "methods": [
+    "SnapKV",
+    "Ada-KV",
+    "PyramidKV",
+    "TOVA",
+    "StreamingLLM",
+    "CriticalKV",
+    "KeyDiff",
+    "KNorm",
+    "DuoAttention",
+    "KVzip",
+    "FastKVzip",
+    "ExpectedAttention",
+    "Compactor",
+    "KVzap",
+    "H2O",
+    "ContourKV"
+  ],
+  "kvzip_class_arm": "KVzip"
+}
